@@ -186,7 +186,8 @@
 
 .assinatura__nota {
     font-size: 0.8rem;
-    color: #6b1a22; /* ✅ nota em vinho */
+    font-size: larger;
+    color: #fdf6f0; /* ✅ nota em vinho */
 }
 
 /* Botões da assinatura */

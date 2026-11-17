@@ -40,9 +40,9 @@ function Menu() {
     { nome: 'Profissional', rota: '/profissional' },
     { nome: 'Área do Cliente', rota: '/area-do-cliente' },
     { nome: 'Agendar Horário', rota: '/agendamento' },
-    { nome: 'Sobre nós', rota: '/sobre' },
-    { nome: 'Página do associado', rota: '/assinatura' },
-    { nome: 'Central de Ajuda', rota: '/central-de-ajuda' },
+    { nome: 'Meus planos', rota: '/assinatura' },
+    { nome: 'Sobre nós', rota: '/sobre' }
+
   ];
 
   return (

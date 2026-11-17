@@ -1,37 +1,119 @@
+
 /* =========================================
-   FUNDO PRINCIPAL DA PÁGINA
+   CONFIGURAÇÕES GERAIS
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================================
+   FUNDO PRINCIPAL
 ========================================= */
 
 .login-container {
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100dvh;
 
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
 
   display: flex;
   justify-content: center;
   align-items: center;
 
-  background-size: cover;
-  background-position: center;
+  padding: 32px 20px;
 
-  padding: 0;
+  background:
+    radial-gradient(
+      circle at 15% 15%,
+      rgba(115, 28, 40, 0.5),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #39070f 0%,
+      #520b19 50%,
+      #26040a 100%
+    );
+}
+
+/* Formas decorativas do fundo */
+
+.login-container::before,
+.login-container::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.login-container::before {
+  width: 650px;
+  height: 650px;
+
+  top: -420px;
+  right: -100px;
+
+  border-radius: 50%;
+
+  background: #6b1424;
+  box-shadow:
+    0 35px 0 0 #a17b64,
+    0 70px 0 0 #6b1424;
+
+  transform: rotate(-15deg);
+}
+
+.login-container::after {
+  width: 750px;
+  height: 300px;
+
+  bottom: -230px;
+  left: -170px;
+
+  border-radius: 50%;
+
+  background: #681522;
+  box-shadow:
+    0 -18px 0 0 #a17b64,
+    0 -35px 0 0 #f4dfd4;
 }
 
 /* =========================================
-   CAIXA PRINCIPAL DO LOGIN
+   CARTÃO DE LOGIN
 ========================================= */
 
 .login-box {
-  width: 340px;
+  width: 100%;
+  max-width: 410px;
 
-  background: #f3eeee;
+  padding: 40px 36px 34px;
 
-  padding: 40px 30px;
+  background: #f5eeee;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 28px;
 
-  border-radius: 22px;
+  box-shadow:
+    0 18px 45px rgba(0, 0, 0, 0.25),
+    0 3px 10px rgba(0, 0, 0, 0.08);
 
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 1;
 }
 
 /* =========================================
@@ -39,96 +121,144 @@
 ========================================= */
 
 .logo {
-  width: 100px;
-
   display: block;
 
-  margin: 0 auto 30px auto;
+  width: 105px;
+  max-width: 45%;
+  height: auto;
+
+  object-fit: contain;
+
+  margin: 0 auto 38px;
 
   cursor: pointer;
 
-  transition: 0.3s;
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
 }
 
 .logo:hover {
-  transform: scale(1.05);
-
+  transform: scale(1.04);
   opacity: 0.9;
 }
 
 /* =========================================
-   ÁREA DOS INPUTS
+   GRUPOS DOS CAMPOS
 ========================================= */
 
 .input-group {
   display: flex;
-
   flex-direction: column;
 
+  width: 100%;
   margin-bottom: 25px;
 }
 
 /* =========================================
-   TEXTO DOS LABELS
+   LABELS
 ========================================= */
 
 .input-group label {
-  color: #6b1a22;
-
-  font-weight: bold;
+  display: block;
 
   margin-bottom: 12px;
 
+  color: #6b1a22;
+
   font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
 }
 
 /* =========================================
-   INPUTS
+   CAMPOS DE ENTRADA
 ========================================= */
 
 .input-group input {
-  height: 45px;
+  width: 100%;
+  min-width: 0;
+  height: 54px;
 
-  border: 1px solid #ddd;
+  padding: 0 14px;
 
-  border-radius: 8px;
+  color: #3d2424;
+  background: #fffdfc;
 
-  padding-left: 10px;
+  border: 1px solid #ded4d1;
+  border-radius: 10px;
 
-  font-size: 14px;
+  font-family: inherit;
+  font-size: 15px;
 
   outline: none;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+.input-group input::placeholder {
+  color: #a99b96;
+  opacity: 1;
+}
+
+.input-group input:hover {
+  border-color: #b9948a;
+}
+
+.input-group input:focus {
+  background: #ffffff;
+  border-color: #8c4650;
+
+  box-shadow: 0 0 0 3px rgba(107, 26, 34, 0.12);
 }
 
 /* =========================================
-   BOTÃO LOGIN
+   BOTÃO ENTRAR
 ========================================= */
 
 .btn-login {
+  display: block;
+
   width: 100%;
-  height: 45px;
+  min-height: 52px;
 
-  background: #6b1a22;
+  margin-top: 8px;
+  padding: 12px 18px;
 
-  color: white;
+  color: #ffffff;
+  background: #53121a;
 
   border: none;
+  border-radius: 9px;
 
-  border-radius: 8px;
-
-  font-size: 18px;
-
-  font-weight: bold;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 1px;
 
   cursor: pointer;
 
-  margin-top: 10px;
-
-  transition: 0.3s;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .btn-login:hover {
-  opacity: 0.9;
+  background: #701d29;
+  box-shadow: 0 5px 14px rgba(83, 18, 26, 0.2);
+}
+
+.btn-login:active {
+  transform: scale(0.99);
+}
+
+.btn-login:focus-visible {
+  outline: 3px solid #b9948a;
+  outline-offset: 3px;
 }
 
 /* =========================================
@@ -137,25 +267,50 @@
 
 .esqueceu,
 .primeiro-acesso {
-  text-align: center;
+  display: block;
+
+  width: fit-content;
+  max-width: 100%;
+
+  margin: 20px auto 0;
 
   color: #6b1a22;
 
   font-size: 14px;
-
-  margin-top: 18px;
+  line-height: 1.5;
+  text-align: center;
 
   cursor: pointer;
+  text-decoration: none;
+
+  transition:
+    color 0.2s ease,
+    text-decoration-color 0.2s ease;
+}
+
+.esqueceu {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.esqueceu:hover,
+.primeiro-acesso:hover {
+  color: #9a3948;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* =========================================
    LINHA DIVISÓRIA
 ========================================= */
 
-hr {
-  margin-top: 0px;
+.login-box hr {
+  width: 100%;
 
-  border: 0px 
+  margin: 20px 0 0;
+
+  border: 0;
+  border-top: 1px solid #e7d8d0;
 }
 
 /* =========================================
@@ -163,13 +318,178 @@ hr {
 ========================================= */
 
 .mensagem-erro {
-  background-color: #fce8e6;
-  color: #b3261e;
-  border: 1px solid #f5c2c0;
-  padding: 10px;
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: bold;
+  width: 100%;
+
   margin-bottom: 20px;
+  padding: 12px;
+
+  color: #b3261e;
+  background: #fce8e6;
+
+  border: 1px solid #f5c2c0;
+  border-radius: 8px;
+
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
   text-align: center;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 768px) {
+  .login-container {
+    padding: 28px 20px;
+  }
+
+  .login-box {
+    max-width: 390px;
+    padding: 36px 30px 30px;
+
+    border-radius: 24px;
+  }
+
+  .logo {
+    width: 95px;
+    margin-bottom: 32px;
+  }
+
+  .login-container::before {
+    width: 480px;
+    height: 480px;
+
+    top: -340px;
+    right: -200px;
+  }
+
+  .login-container::after {
+    width: 550px;
+    left: -240px;
+  }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 22px 16px;
+  }
+
+  .login-box {
+    max-width: 360px;
+
+    padding: 32px 24px 28px;
+
+    border-radius: 22px;
+  }
+
+  .logo {
+    width: 88px;
+    margin-bottom: 30px;
+  }
+
+  .input-group {
+    margin-bottom: 22px;
+  }
+
+  .input-group label {
+    margin-bottom: 10px;
+    font-size: 13px;
+  }
+
+  .input-group input {
+    height: 50px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .btn-login {
+    min-height: 49px;
+    font-size: 15px;
+  }
+
+  .esqueceu,
+  .primeiro-acesso {
+    margin-top: 18px;
+    font-size: 13px;
+  }
+
+  .login-container::before {
+    width: 350px;
+    height: 350px;
+
+    top: -260px;
+    right: -190px;
+  }
+
+  .login-container::after {
+    width: 400px;
+    height: 200px;
+
+    bottom: -160px;
+    left: -200px;
+  }
+}
+
+/* =========================================
+   CELULARES PEQUENOS OU POUCA ALTURA
+========================================= */
+
+@media (max-width: 360px) {
+  .login-container {
+    padding: 16px 12px;
+  }
+
+  .login-box {
+    padding: 28px 20px 24px;
+    border-radius: 18px;
+  }
+
+  .logo {
+    width: 76px;
+    margin-bottom: 26px;
+  }
+
+  .input-group input {
+    height: 46px;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 600px) {
+  .login-container {
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .login-box {
+    margin-top: 8px;
+    margin-bottom: 8px;
+  }
+
+  .logo {
+    margin-bottom: 22px;
+  }
+
+  .input-group {
+    margin-bottom: 16px;
+  }
+}
+
+/* =========================================
+   ACESSIBILIDADE
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  .logo,
+  .btn-login,
+  .input-group input,
+  .esqueceu,
+  .primeiro-acesso {
+    transition: none;
+  }
 }

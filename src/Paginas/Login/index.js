@@ -75,8 +75,8 @@ function Login() {
           Esqueceu a senha?
         </div>
 
-        <div className="primeiro-acesso" onClick={() => navigate('/cadastro')}>
-          Primeiro acesso? Cadastre-se
+        <div className="primeiro-acesso" onClick={() => navigate('/primeiro-acesso')}>
+          Cadastre-se
         </div>
       </div>
     </div>
