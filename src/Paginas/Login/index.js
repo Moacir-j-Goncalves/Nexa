@@ -71,8 +71,9 @@ function Login() {
           </button>
         </form>
 
-        <div className="esqueceu">
+        <div className="esqueceu" onClick={() => navigate('/esqueceu-senha')}>
           Esqueceu a senha?
+           
         </div>
 
         <div className="primeiro-acesso" onClick={() => navigate('/primeiro-acesso')}>
